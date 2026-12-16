@@ -108,6 +108,21 @@ uv run pytest
 
 Para el agente hace falta una clave de Gemini en `.env` (`GEMINI_API_KEY`). La evaluación se corre con `uv run python -m cinemax_analytics.agente.evaluar`.
 
+## Con las ventas de CineMax
+
+El pipeline también puede cargar las ventas reales del stack de [CineMax](https://github.com/JLCCAST/CineMax). Van a un segundo warehouse, en otro proyecto de Compose, para no tocar el del año sintético. La página de reportes del admin de CineMax (`analitica-service`) lee sus vistas `semantic` con un rol de solo lectura.
+
+Con el stack de CineMax levantado, que crea la red `cinemax-datos`:
+
+```bash
+cp .env.cinemax.example .env.cinemax    # usuario de las bases de CineMax y clave del rol analitica
+docker compose -p cinemax-analytics-cinemax -f docker-compose.yml -f docker-compose.cinemax.yml up -d dwh
+uv run --env-file .env --env-file .env.cinemax python -m cinemax_analytics.extraccion
+uv run --env-file .env --env-file .env.cinemax dbt build
+```
+
+La clave del rol va también en el `.env` de CineMax, como `DWH_ANALITICA_PASSWORD`. Con datos reales no hay defectos inyectados, así que lo que encuentren los chequeos de calidad queda como aviso y no como error.
+
 ## Avance
 
 - [x] Entorno, extracción y staging en dbt
