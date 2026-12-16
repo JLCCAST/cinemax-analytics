@@ -20,8 +20,8 @@ from cinemax_analytics.fuentes import (
     esperar,
 )
 
-# Versión de Flyway de cada base en CineMax c513136.
-VERSION_FLYWAY = {"usuarios": "3", "facturacion": "8", "sucursales": "2", "confiteria": "2"}
+# Versión de Flyway de cada base en CineMax e45ea15 (facturación tiene la V9 de la saga por eventos).
+VERSION_FLYWAY = {"usuarios": "3", "facturacion": "9", "sucursales": "2", "confiteria": "2"}
 
 # None: solo se muestra (el generador llena estas tablas).
 CONTEOS = {
