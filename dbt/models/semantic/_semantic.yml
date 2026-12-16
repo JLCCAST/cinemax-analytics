@@ -120,3 +120,11 @@ models:
     columns:
       - name: generos
         description: Todos los géneros de la película, separados por coma.
+
+  - name: vw_ultima_carga
+    description: Una sola fila con la fecha y hora (UTC) de la última extracción de las fuentes. Sirve para saber hasta cuándo llegan los datos.
+    columns:
+      - name: ultima_carga
+        description: Momento de la última extracción, en UTC.
+      - name: cargas
+        description: Cuántas extracciones se hicieron en total.
