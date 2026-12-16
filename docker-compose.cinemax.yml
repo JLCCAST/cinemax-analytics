@@ -1,0 +1,40 @@
+# Modo CineMax: un segundo warehouse que se llena con las bases del stack de
+# CineMax (no con las del generador). Va con otro nombre de proyecto, así tiene
+# sus propios volúmenes y no toca el warehouse sintético:
+#
+#   docker compose -p cinemax-analytics-cinemax -f docker-compose.yml -f docker-compose.cinemax.yml up -d dwh
+#
+# Necesita el stack de CineMax levantado: se une a su red cinemax-datos, desde
+# donde lee las 5 bases y donde analitica-service lo encuentra como "dwh".
+# Configuración en .env.cinemax (ver .env.cinemax.example).
+
+services:
+  dwh:
+    ports: !override
+      - "127.0.0.1:${PUERTO_DWH_CINEMAX:-5441}:5432"
+    # ANALITICA_DWH_PASSWORD: docker/dwh/02_rol_analitica.sh crea el rol de solo lectura.
+    env_file: .env.cinemax
+    networks:
+      - default
+      - cinemax-datos
+
+  # Opcional: docker compose ... --profile airflow up -d (corre el DAG a las 3:00).
+  airflow:
+    ports: !override
+      - "127.0.0.1:${PUERTO_AIRFLOW_CINEMAX:-8082}:8080"
+    env_file:
+      - .env
+      - .env.cinemax
+    environment:
+      HOST_USUARIOS: postgres-usuarios
+      HOST_FACTURACION: postgres-facturacion
+      HOST_SUCURSALES: mysql-sucursales
+      HOST_CONFITERIA: mysql-confiteria
+      HOST_CARTELERA: mongodb-cartelera
+    networks:
+      - default
+      - cinemax-datos
+
+networks:
+  cinemax-datos:
+    external: true
