@@ -22,3 +22,7 @@ models:
           - accepted_values:
               arguments:
                 values: [true]
+              # Con datos reales (modo CineMax) no hay defectos inyectados: lo que se
+              # detecta es un hallazgo de las fuentes, no un error del pipeline.
+              config:
+                severity: "{{ env_var('CALIDAD_SEVERIDAD', 'error') }}"
